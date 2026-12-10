@@ -7,7 +7,7 @@
 
 # Karakum
 
-Converter of TypeScript declaration files to Kotlin declarations.
+Generates Kotlin declarations from TypeScript declaration files.
 
 ## Installation
 
@@ -28,3 +28,21 @@ plugins {
 ## Guides
 
 * [Basic usage](https://github.com/karakum-team/karakum/blob/master/docs/guides/Basic_usage.md)
+
+## Development
+
+### Updating functional test expectations
+
+When a change intentionally affects generated Kotlin declarations, regenerate the functional test expectations from the repository root:
+
+```shell
+./gradlew :karakum:allTests -PfunctionalTestUpdate=true
+```
+
+This writes the generated expectations to `karakum/src/jsTest/generated` instead of comparing them with the current output. Review the changes, including any obsolete files that may need to be removed, then run the tests normally to verify the expectations:
+
+```shell
+./gradlew :karakum:allTests
+```
+
+Include the reviewed generated changes with your generation change.
