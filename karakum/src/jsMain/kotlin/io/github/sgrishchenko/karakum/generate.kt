@@ -176,7 +176,7 @@ private suspend fun generate(mutableConfiguration: MutableConfiguration) {
     }
 
     sourceFiles
-        .flatMap { it.statements.asSequence() }
+        .flatMap { it.statements.asIterable() }
         .forEach { statement ->
             traverse(statement) { node ->
                 for (plugin in converterPlugins) {
