@@ -7,6 +7,10 @@ repositories {
     mavenCentral()
 }
 
+dependencies {
+    implementation("org.snakeyaml:snakeyaml-engine:3.2")
+}
+
 kotlin {
     jvmToolchain(21)
 }
