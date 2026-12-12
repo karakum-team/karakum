@@ -23,7 +23,9 @@ Keep the results as implementation notes when doing these spikes. A failure only
 ## 2. Make a tiny CLI run locally
 
 - [x] **Create a standalone Gradle build.** Add `tools/local-puller/settings.gradle.kts` and `tools/local-puller/build.gradle.kts` with Kotlin/JVM and a JDK 21 toolchain; leave the root settings alone. **Check:** `./gradlew -p tools/local-puller help` configures the new build.
-- [ ] **Add a one-shot `main`.** Apply the Gradle application plugin, then add `src/main/kotlin/.../Main.kt` with one startup message and a clean exit. **Check:** `./gradlew -p tools/local-puller run` prints once and exits. Trace how Gradle finds `main`.
+- [x] **Add a one-shot `main`.** Apply the Gradle application plugin, then add `src/main/kotlin/.../Main.kt` with one startup message and a clean exit. **Check:** `./gradlew -p tools/local-puller run` prints once and exits. Trace how Gradle finds `main`.
+
+  The application plugin's `mainClass` points to `io.github.sgrishchenko.karakum.localpuller.MainKt`, the JVM class generated for the top-level `main` in `Main.kt`. The `run` task starts that entry point; the check printed `Local Puller starting` once and exited successfully.
 - [ ] **Parse the smallest YAML config.** Start by reading only the target repository and base branch from an explicit config path. **Check:** A local fixture loads; no network calls are made. Trace the values from YAML to the Kotlin config object.
 - [ ] **Reject invalid config.** First reject missing required values and malformed repository identifiers; add other configuration fields alongside the features that use them. **Check:** A malformed fixture exits nonzero before any adapter runs.
 - [ ] **Replace the startup message with structured logging.** Add SLF4J and Logback; keep credentials separate from YAML and out of logs. **Check:** A local run logs the repository and outcome, not the config contents or secret values.
