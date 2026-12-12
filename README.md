@@ -31,6 +31,8 @@ plugins {
 
 ## Development
 
+Development builds use **JDK 21** and the Gradle wrapper.
+
 ### Updating functional test expectations
 
 When a change intentionally affects generated Kotlin declarations, regenerate the functional test expectations from the repository root:
