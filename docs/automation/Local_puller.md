@@ -28,7 +28,7 @@ The system uses GitHub as a task tracker and persistent workflow state storage, 
 | Task tracker | GitHub Issues |
 | Workflow state | GitHub Labels |
 | Orchestration | Kotlin |
-| Runtime | JVM (JDK 25 LTS) |
+| Runtime | JVM (JDK 21 LTS) |
 | Build system | Gradle Kotlin DSL |
 | Scheduling | systemd timer |
 | GitHub API integration | hub4j/github-api |
