@@ -4,7 +4,9 @@ Start here from the current checkout. The [roadmap](./Local_puller_roadmap.md) d
 
 ## 1. Validate the architecture before relying on it
 
-- [ ] **Read the existing build entry points.** Open [Gradle settings](../../settings.gradle.kts), the [wrapper version](../../gradle/wrapper/gradle-wrapper.properties), and [Karakum CI](../../.github/workflows/ci.yml). **Check:** Identify where Karakum's modules are included and where CI selects JDK 21. The Puller can have its own Gradle settings without changing either.
+- [x] **Read the existing build entry points.** Open [Gradle settings](../../settings.gradle.kts), the [wrapper version](../../gradle/wrapper/gradle-wrapper.properties), and [Karakum CI](../../.github/workflows/ci.yml). **Check:** Identify where Karakum's modules are included and where CI selects JDK 21. The Puller can have its own Gradle settings without changing either.
+
+  The root settings include `karakum`, `karakum-schema`, and `karakum-gradle-plugin`. The wrapper uses Gradle 9.4.0. Both CI jobs select Temurin JDK 21 with `actions/setup-java`; the Puller's standalone settings can be selected with `-p tools/local-puller` without changing the root settings or CI.
 - [ ] **Check the intended Linux host.** Record the installed Java, Docker, Sandbox CLI, and Codex CLI versions or note what is missing. Confirm hardware, subscription, and usage prerequisites against the documented tooling. **Check:** Distinguish Docker Engine availability from actual Docker Sandboxes availability; verify JDK 21 is available for the Puller.
 - [ ] **Create and remove one empty sandbox.** Use the supported CLI commands manually before wrapping them in Kotlin. **Check:** The sandbox appears in the CLI listing while running and disappears after removal.
 - [ ] **Check the isolation boundary.** Inspect the sandbox's mounts, environment, and network access without using real secrets as probes. **Check:** There is no host home, host Docker socket, Puller configuration, or GitHub write credential; confirm the intended network restrictions actually apply.
