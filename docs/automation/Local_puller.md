@@ -118,7 +118,7 @@ The application is organized into logical modules with clearly defined responsib
 |---|---|
 | `GitHubClient` | GitHub API operations, including Issues, labels, comments, and Pull Requests |
 | `IssueSelector` | Discovery and selection of eligible Issues |
-| `AuthorizationPolicy` | Verification of task authorization by trusted maintainers |
+| `AuthorizationPolicy` | Check eligibility from the current workflow label |
 | `WorkflowStateMachine` | Definition and validation of workflow state transitions |
 | `TaskOrchestrator` | Coordination of the complete task execution lifecycle |
 | `SandboxManager` | Sandbox creation, configuration, execution, and cleanup |
@@ -165,15 +165,15 @@ A failed task represents an unsuccessful execution attempt, such as a process fa
 
 Blocked and failed tasks require explicit maintainer authorization before being retried.
 
-The Puller controls automated state transitions. Maintainers authorize execution and retries through GitHub.
+The Puller controls automated state transitions. A person with GitHub permission to apply labels authorizes execution or a retry by applying `ai:ready`. GitHub enforces who can apply labels; the Puller does not inspect the actor or maintain a separate approval record. A retry requires removing the blocked or failed workflow label and applying `ai:ready`.
 
 Each task should have exactly one workflow state label. Since GitHub label updates are not transactional, the Puller must detect and reconcile inconsistent states.
 
 ## 6. Task execution lifecycle
 
 1. Retrieve open Issues with the `ai:ready` label.
-2. Verify authorization by a trusted maintainer.
-3. Select and claim one eligible Issue.
+2. Select an Issue whose only workflow label is `ai:ready`.
+3. Re-read and claim the Issue, capturing its current title and body for the attempt.
 4. Transition the Issue to `ai:implementing`.
 5. Create a dedicated sandbox.
 6. Clone the repository from a trusted base revision.
@@ -181,7 +181,7 @@ Each task should have exactly one workflow state label. Since GitHub label updat
 8. Execute Codex in non-interactive mode.
 9. Collect the agent result and implementation artifacts.
 10. Validate the artifacts.
-11. Publish changes to a dedicated branch.
+11. Re-read the Issue, compare its title and body with the captured task content, and publish changes to a dedicated branch only if they match and the expected workflow state remains valid.
 12. Create a Draft Pull Request linked to the Issue.
 13. Update the Issue state and publish an execution summary.
 14. Destroy the sandbox.
@@ -221,7 +221,7 @@ The target repository is public. Repository contents, Issues, comments, dependen
 | Component | Trust level |
 |---|---|
 | Local Puller and its configuration | Trusted |
-| Maintainer authorization | Trusted after verification |
+| `ai:ready` label | Authorization relies on GitHub repository label permissions |
 | GitHub API responses containing user content | Untrusted |
 | Target repository contents | Untrusted |
 | Coding agent | Untrusted |
@@ -241,9 +241,9 @@ The target repository is public. Repository contents, Issues, comments, dependen
 
 ### Authentication and authorization
 
-- Process only Issues explicitly authorized by trusted maintainers.
-- Verify authorization through GitHub metadata rather than Issue or comment contents.
-- Bind authorization to the approved task content or require reauthorization after relevant changes.
+- Treat `ai:ready` as authorization; rely on GitHub repository permissions to control who can apply it. Do not infer approval from Issue or comment text.
+- Process the current Issue content at claim, including edits made after the label was applied. No historical approval record or actor permission check is required.
+- Before publication, compare a fresh Issue read with the title and body captured at claim and verify the expected workflow state. Do not publish when they differ or the read fails. This comparison checks current content, not whether an edit was subsequently reverted; GitHub reads and writes are not atomic.
 - Use least-privilege GitHub credentials.
 - Keep GitHub write credentials outside the sandbox.
 - Keep OpenAI authentication credentials outside the sandbox whenever supported.
@@ -290,7 +290,6 @@ Deterministic branch naming and Issue-to-PR association should be used to suppor
 Application configuration should define:
 
 - Target repository.
-- Trusted maintainers.
 - Workflow labels.
 - Base branch.
 - Agent execution timeout.
