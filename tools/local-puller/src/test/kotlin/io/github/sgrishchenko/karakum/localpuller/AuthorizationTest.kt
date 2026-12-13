@@ -10,7 +10,7 @@ class AuthorizationTest {
         title = "Title",
         body = "Body",
         isOpen = true,
-        labels = setOf("ai:ready", "bug"),
+        labels = setOf(WorkflowState.READY.label, "bug"),
     )
 
     @Test
@@ -23,13 +23,13 @@ class AuthorizationTest {
     fun `closed missing or conflicting workflow labels are not authorized`() {
         assertFalse(isAuthorized(issue.copy(isOpen = false)))
         assertFalse(isAuthorized(issue.copy(labels = setOf("bug"))))
-        assertFalse(isAuthorized(issue.copy(labels = setOf("ai:failed"))))
-        assertFalse(isAuthorized(issue.copy(labels = setOf("ai:ready", "ai:failed"))))
+        assertFalse(isAuthorized(issue.copy(labels = setOf(WorkflowState.FAILED.label))))
+        assertFalse(isAuthorized(issue.copy(labels = setOf(WorkflowState.READY.label, WorkflowState.FAILED.label))))
     }
 
     @Test
     fun `publication comparison checks task identity and content only`() {
-        val current = issue.copy(labels = setOf("ai:implementing"))
+        val current = issue.copy(labels = setOf(WorkflowState.IMPLEMENTING.label))
 
         assertTrue(hasSameTaskContent(issue, current))
         assertFalse(hasSameTaskContent(issue, current.copy(number = 43)))

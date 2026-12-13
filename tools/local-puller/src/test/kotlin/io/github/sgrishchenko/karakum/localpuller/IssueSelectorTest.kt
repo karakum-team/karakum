@@ -10,7 +10,7 @@ class IssueSelectorTest {
         title = "Title",
         body = "Body",
         isOpen = true,
-        labels = setOf("ai:ready", "bug"),
+        labels = setOf(WorkflowState.READY.label, "bug"),
     )
 
     @Test
@@ -18,7 +18,7 @@ class IssueSelectorTest {
         val issues = listOf(
             ready.copy(number = 50),
             ready.copy(number = 1, isOpen = false),
-            ready.copy(number = 2, labels = setOf("ai:ready", "ai:failed")),
+            ready.copy(number = 2, labels = setOf(WorkflowState.READY.label, WorkflowState.FAILED.label)),
             ready,
         )
 
@@ -30,7 +30,7 @@ class IssueSelectorTest {
         val issues = listOf(
             ready.copy(isOpen = false),
             ready.copy(labels = setOf("bug")),
-            ready.copy(labels = setOf("ai:ready", "ai:implementing")),
+            ready.copy(labels = setOf(WorkflowState.READY.label, WorkflowState.IMPLEMENTING.label)),
         )
 
         assertNull(selectIssue(issues))

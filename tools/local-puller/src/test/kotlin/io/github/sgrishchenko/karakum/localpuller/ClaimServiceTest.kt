@@ -15,10 +15,10 @@ class ClaimServiceTest {
         title = "Title",
         body = "Body",
         isOpen = true,
-        labels = setOf("ai:ready", "bug"),
+        labels = setOf(WorkflowState.READY.label, "bug"),
     )
-    private val afterAdd = selected.copy(labels = setOf("ai:ready", "ai:implementing", "bug"))
-    private val confirmed = selected.copy(labels = setOf("ai:implementing", "bug"))
+    private val afterAdd = selected.copy(labels = setOf(WorkflowState.READY.label, WorkflowState.IMPLEMENTING.label, "bug"))
+    private val confirmed = selected.copy(labels = setOf(WorkflowState.IMPLEMENTING.label, "bug"))
     
     private val client = mockk<ClaimClient>(relaxUnitFun = true)
     private val service = ClaimService(client)
