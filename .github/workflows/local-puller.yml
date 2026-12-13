@@ -1,0 +1,25 @@
+name: Local Puller CI
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+          cache: 'gradle'
+
+      - uses: gradle/actions/wrapper-validation@v6
+
+      - run: ./gradlew -p tools/local-puller build --no-daemon
