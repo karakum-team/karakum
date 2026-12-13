@@ -62,7 +62,7 @@ private fun runInvocation(config: Configuration) {
         val token = System.getenv("GITHUB_TOKEN")
         require(!token.isNullOrBlank()) { "GITHUB_TOKEN is required" }
 
-        readIssue(config.repository, token)
+        GitHubClient(config.repository, token).findReadyIssue()
     } catch (exception: Exception) {
         logger.atError()
             .addKeyValue("outcome", Outcome.GITHUB_FAILURE.name)

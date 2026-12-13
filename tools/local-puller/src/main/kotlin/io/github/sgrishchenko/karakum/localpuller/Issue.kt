@@ -19,6 +19,18 @@ enum class WorkflowState(val label: String) {
     DONE("ai:done"),
 }
 
+fun IssueSnapshot.hasLabels(vararg expectedLabels: WorkflowState): Boolean {
+    val all = WorkflowState.entries
+        .map { it.label }
+        .toSet()
+
+    val expected = expectedLabels
+        .map { it.label }
+        .toSet()
+
+    return labels.intersect(all) == expected
+}
+
 fun WorkflowState.canTransitionTo(to: WorkflowState): Boolean = when (this) {
     READY -> to == IMPLEMENTING
     IMPLEMENTING -> to in setOf(REVIEW, BLOCKED, FAILED)
