@@ -2,17 +2,16 @@
 
 The Local Puller automates implementation of GitHub issues.
 
-Run it with an explicit YAML configuration file containing `repository` and
-`baseBranch`, for example:
+Run it with a YAML configuration file containing `repository` and `baseBranch`,
+and a GitHub credential with repository access and write permission. For example,
+to use the active GitHub CLI account:
 
 ```shell
-./gradlew -p tools/local-puller run --args="src/test/resources/config.yaml"
+GITHUB_TOKEN="$(gh auth token)" \
+  ./gradlew -p tools/local-puller run --args="src/test/resources/karakum.yaml"
 ```
 
-The path is resolved from the Local Puller build directory when using Gradle.
-
-Set `GITHUB_TOKEN` in the process environment to a GitHub credential with
-repository access and write permission.
+Gradle resolves the configuration path from the Local Puller build directory.
 
 ## Prerequisites
 
