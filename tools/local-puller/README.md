@@ -13,6 +13,14 @@ GITHUB_TOKEN="$(gh auth token)" \
 
 Gradle resolves the configuration path from the Local Puller build directory.
 
+## Invocation lock
+
+All invocations must share the same host and `/tmp` namespace. The Puller holds
+an exclusive lock on `/tmp/karakum-local-puller.lock` during GitHub access and
+exits without accessing GitHub if another invocation holds it. Do not remove or
+replace this file while the Puller is running. The deployment account must be
+able to open the file for writing; an inaccessible lock fails the invocation.
+
 ## Prerequisites
 
 Install [Docker Sandboxes (`sbx`)](https://docs.docker.com/ai/sandboxes/install/) on the host.
