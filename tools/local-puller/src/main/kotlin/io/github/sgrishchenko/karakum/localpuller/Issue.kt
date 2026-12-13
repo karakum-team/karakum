@@ -5,21 +5,24 @@ import io.github.sgrishchenko.karakum.localpuller.WorkflowState.*
 @JvmInline
 value class IssueNumber(val value: Int)
 
+@JvmInline
+value class IssueLabel(val value: String)
+
 data class IssueSnapshot(
     val number: IssueNumber,
     val title: String,
     val body: String,
     val isOpen: Boolean,
-    val labels: Set<String>,
+    val labels: Set<IssueLabel>,
 )
 
-enum class WorkflowState(val label: String) {
-    READY("ai:ready"),
-    IMPLEMENTING("ai:implementing"),
-    REVIEW("ai:review"),
-    BLOCKED("ai:blocked"),
-    FAILED("ai:failed"),
-    DONE("ai:done"),
+enum class WorkflowState(val label: IssueLabel) {
+    READY(IssueLabel("ai:ready")),
+    IMPLEMENTING(IssueLabel("ai:implementing")),
+    REVIEW(IssueLabel("ai:review")),
+    BLOCKED(IssueLabel("ai:blocked")),
+    FAILED(IssueLabel("ai:failed")),
+    DONE(IssueLabel("ai:done")),
 }
 
 fun IssueSnapshot.hasLabels(vararg expectedLabels: WorkflowState): Boolean {

@@ -6,11 +6,11 @@ import kotlin.test.assertTrue
 
 class AuthorizationTest {
     private val issue = IssueSnapshot(
-        number = IssueNumber(value = 42),
+        number = IssueNumber(42),
         title = "Title",
         body = "Body",
         isOpen = true,
-        labels = setOf(WorkflowState.READY.label, "bug"),
+        labels = setOf(WorkflowState.READY.label, IssueLabel("bug")),
     )
 
     @Test
@@ -22,7 +22,7 @@ class AuthorizationTest {
     @Test
     fun `closed missing or conflicting workflow labels are not authorized`() {
         assertFalse(isAuthorized(issue.copy(isOpen = false)))
-        assertFalse(isAuthorized(issue.copy(labels = setOf("bug"))))
+        assertFalse(isAuthorized(issue.copy(labels = setOf(IssueLabel("bug")))))
         assertFalse(isAuthorized(issue.copy(labels = setOf(WorkflowState.FAILED.label))))
         assertFalse(isAuthorized(issue.copy(labels = setOf(WorkflowState.READY.label, WorkflowState.FAILED.label))))
     }
@@ -32,7 +32,7 @@ class AuthorizationTest {
         val current = issue.copy(labels = setOf(WorkflowState.IMPLEMENTING.label))
 
         assertTrue(hasSameTaskContent(issue, current))
-        assertFalse(hasSameTaskContent(issue, current.copy(number = IssueNumber(value = 43))))
+        assertFalse(hasSameTaskContent(issue, current.copy(number = IssueNumber(43))))
         assertFalse(hasSameTaskContent(issue, current.copy(title = "Changed")))
         assertFalse(hasSameTaskContent(issue, current.copy(body = "Changed")))
     }

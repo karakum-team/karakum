@@ -29,8 +29,8 @@ class GitHubClient(private val repositoryName: String, token: String) : ClaimCli
     override fun findReadyIssue(): IssueSnapshot? {
         val excludedLabels = WorkflowState.entries
             .filter { it != WorkflowState.READY }
-            .joinToString(" ") { """-label:"${it.label}"""" }
-        val readyLabel = WorkflowState.READY.label
+            .joinToString(" ") { """-label:"${it.label.value}"""" }
+        val readyLabel = WorkflowState.READY.label.value
         val query = """repo:$repositoryName is:issue is:open label:"$readyLabel" $excludedLabels sort:created-asc"""
         val result = github.searchIssues()
             .q(query)
@@ -57,11 +57,11 @@ class GitHubClient(private val repositoryName: String, token: String) : ClaimCli
     }
 
     override fun addLabel(number: IssueNumber, label: WorkflowState) {
-        repository.getIssue(number.value).addLabels(label.label)
+        repository.getIssue(number.value).addLabels(label.label.value)
     }
 
     override fun removeLabel(number: IssueNumber, label: WorkflowState) {
-        repository.getIssue(number.value).removeLabel(label.label)
+        repository.getIssue(number.value).removeLabel(label.label.value)
     }
 
     private fun GHIssue.toSnapshot(): IssueSnapshot =
@@ -70,6 +70,6 @@ class GitHubClient(private val repositoryName: String, token: String) : ClaimCli
             title = title,
             body = body ?: "",
             isOpen = state == GHIssueState.OPEN,
-            labels = labels.map { it.name }.toSet(),
+            labels = labels.map { IssueLabel(value = it.name) }.toSet(),
         )
 }

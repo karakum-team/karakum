@@ -11,14 +11,14 @@ import kotlin.test.assertNull
 
 class ClaimServiceTest {
     private val selected = IssueSnapshot(
-        number = IssueNumber(value = 42),
+        number = IssueNumber(42),
         title = "Title",
         body = "Body",
         isOpen = true,
-        labels = setOf(WorkflowState.READY.label, "bug"),
+        labels = setOf(WorkflowState.READY.label, IssueLabel("bug")),
     )
-    private val afterAdd = selected.copy(labels = setOf(WorkflowState.READY.label, WorkflowState.IMPLEMENTING.label, "bug"))
-    private val confirmed = selected.copy(labels = setOf(WorkflowState.IMPLEMENTING.label, "bug"))
+    private val afterAdd = selected.copy(labels = setOf(WorkflowState.READY.label, WorkflowState.IMPLEMENTING.label, IssueLabel("bug")))
+    private val confirmed = selected.copy(labels = setOf(WorkflowState.IMPLEMENTING.label, IssueLabel("bug")))
     
     private val client = mockk<ClaimClient>(relaxUnitFun = true)
     private val service = ClaimService(client)
