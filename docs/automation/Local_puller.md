@@ -13,7 +13,7 @@ The system uses GitHub as a task tracker and persistent workflow state storage, 
 ### Design principles
 
 - Minimize infrastructure and operational costs.
-- Use the current ChatGPT Plus account for Codex inference by default, with an explicitly selected custom OpenAI API key as an alternative.
+- Use the current ChatGPT Plus account for Codex inference.
 - Prefer mainstream, well-documented technologies.
 - Keep orchestration deterministic.
 - Execute AI agents in isolated, disposable environments.
@@ -36,7 +36,7 @@ The system uses GitHub as a task tracker and persistent workflow state storage, 
 | Execution environment | Docker Sandboxes (`sbx`) |
 | Isolation | Dedicated microVM per task |
 | Coding agent | OpenAI Codex CLI |
-| Agent authentication | ChatGPT Plus sign-in or explicitly configured OpenAI API key |
+| Agent authentication | ChatGPT Plus sign-in |
 | Agent instructions | `AGENTS.md` |
 | Agent prompts | Markdown |
 | Version control | Git CLI |
@@ -247,7 +247,7 @@ The target repository is public. Repository contents, Issues, comments, dependen
 - Use least-privilege GitHub credentials.
 - Keep GitHub write credentials outside the sandbox.
 - Keep OpenAI authentication credentials outside the sandbox whenever supported.
-- Select ChatGPT or API-key authentication explicitly; never fall back automatically to a different mode. Treat any credential accessible inside the sandbox as exposed to the workload, and verify the supported credential boundary before use.
+- Treat any credential accessible inside the sandbox as exposed to the workload, and verify the supported credential boundary before use.
 - Protect the default branch.
 - Do not allow agents to merge Pull Requests.
 
@@ -299,12 +299,11 @@ Application configuration should define:
 - Maximum retry count.
 - Artifact validation rules.
 - Prompt templates.
-- Codex authentication mode (ChatGPT or custom OpenAI API key), without the credential value.
 
 Configuration is maintained separately from the target repository.
 
 Credentials must be stored separately from version-controlled configuration.
-The API key is supplied through a separately managed secret, not YAML, command-line arguments, logs, or repository files. Its delivery mechanism and workload exposure must be validated during the sandbox spike. ChatGPT sign-in uses the account's plan limits; a custom API key uses separately billed API usage. See [OpenAI's usage and billing guidance](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex).
+ChatGPT sign-in uses the account's plan limits. See [OpenAI's usage and billing guidance](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex).
 
 ## 11. Technical assumptions
 
@@ -313,7 +312,6 @@ The architecture depends on the following capabilities, which require validation
 - Docker Sandboxes support the local Linux environment and hardware.
 - Local sandbox execution is available without additional subscription costs.
 - Codex supports authentication through the existing ChatGPT Plus subscription.
-- Codex supports the selected custom API-key flow and its credential exposure is understood.
 - Codex can execute non-interactively inside Docker Sandboxes.
 - Sandbox lifecycle operations can be automated through the CLI.
 - Authentication credentials can be protected from sandbox workloads.
@@ -329,7 +327,7 @@ The MVP is considered complete when:
 - An authorized GitHub Issue can trigger automated implementation.
 - Unauthorized Issues are ignored.
 - Each task executes inside an isolated, disposable sandbox.
-- Codex implements changes using the explicitly selected ChatGPT account or custom API key; both authentication modes are supported.
+- Codex implements changes using the ChatGPT account.
 - Implementation artifacts are validated before publication.
 - A Draft Pull Request is created automatically.
 - GitHub-hosted Actions independently verify the implementation.
@@ -337,4 +335,4 @@ The MVP is considered complete when:
 - Interrupted executions can be recovered without creating duplicate Pull Requests.
 - GitHub write credentials and personal host data remain inaccessible to the agent.
 - Changes cannot be merged without human approval.
-- The ChatGPT mode can operate without additional paid infrastructure or API inference services; API-key mode may incur separate API charges.
+- The system can operate without additional paid infrastructure or API inference services.

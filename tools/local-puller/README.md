@@ -21,6 +21,12 @@ Initialize a global network policy before creating local sandboxes. For the most
 sbx policy init deny-all
 ```
 
-## Planned Codex authentication
+## Codex authentication setup
 
-The planned executor will support the current ChatGPT account and, as an explicitly selected alternative, a custom OpenAI API key supplied separately as a secret. API-key usage is billed separately from ChatGPT; no automatic fallback between modes is planned. Neither mode is implemented or validated by this CLI yet. See the [implementation steps](../../docs/automation/Local_puller_steps.md) for the required authentication and isolation checks.
+Authenticate Docker Sandboxes on the host before creating a Codex sandbox:
+
+```shell
+sbx secret set openai --oauth
+```
+
+This stores a global OAuth credential for Docker Sandboxes, not just for the Puller.
