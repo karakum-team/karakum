@@ -10,6 +10,7 @@ private enum class Outcome {
     COMPLETED,
     INVALID_ARGUMENTS,
     INVALID_CONFIGURATION,
+    GITHUB_FAILURE,
 }
 
 fun main(args: Array<String>) {
@@ -31,8 +32,22 @@ fun main(args: Array<String>) {
         exitProcess(1)
     }
 
+    val selected = try {
+        val token = System.getenv("GITHUB_TOKEN")
+        require(!token.isNullOrBlank()) { "GITHUB_TOKEN is required" }
+
+        readIssue(config.repository, token)
+    } catch (exception: Exception) {
+        logger.atError()
+            .addKeyValue("outcome", Outcome.GITHUB_FAILURE.name)
+            .log("Could not read GitHub issues or verify repository permissions")
+
+        exitProcess(1)
+    }
+
     logger.atInfo()
         .addKeyValue("repository", config.repository)
+        .addKeyValue("selectedIssue", selected?.number ?: "none")
         .addKeyValue("outcome", Outcome.COMPLETED.name)
         .log("Local Puller invocation completed")
 }

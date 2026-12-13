@@ -11,6 +11,9 @@ Run it with an explicit YAML configuration file containing `repository` and
 
 The path is resolved from the Local Puller build directory when using Gradle.
 
+Set `GITHUB_TOKEN` in the process environment to a GitHub credential with
+repository access and write permission.
+
 ## Prerequisites
 
 Install [Docker Sandboxes (`sbx`)](https://docs.docker.com/ai/sandboxes/install/) on the host.
