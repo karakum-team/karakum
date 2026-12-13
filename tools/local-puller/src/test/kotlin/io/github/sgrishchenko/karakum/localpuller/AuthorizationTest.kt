@@ -6,7 +6,7 @@ import kotlin.test.assertTrue
 
 class AuthorizationTest {
     private val issue = IssueSnapshot(
-        number = 42,
+        number = IssueNumber(value = 42),
         title = "Title",
         body = "Body",
         isOpen = true,
@@ -32,7 +32,7 @@ class AuthorizationTest {
         val current = issue.copy(labels = setOf(WorkflowState.IMPLEMENTING.label))
 
         assertTrue(hasSameTaskContent(issue, current))
-        assertFalse(hasSameTaskContent(issue, current.copy(number = 43)))
+        assertFalse(hasSameTaskContent(issue, current.copy(number = IssueNumber(value = 43))))
         assertFalse(hasSameTaskContent(issue, current.copy(title = "Changed")))
         assertFalse(hasSameTaskContent(issue, current.copy(body = "Changed")))
     }

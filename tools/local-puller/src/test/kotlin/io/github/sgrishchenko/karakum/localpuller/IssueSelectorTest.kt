@@ -6,7 +6,7 @@ import kotlin.test.assertNull
 
 class IssueSelectorTest {
     private val ready = IssueSnapshot(
-        number = 42,
+        number = IssueNumber(value = 42),
         title = "Title",
         body = "Body",
         isOpen = true,
@@ -16,9 +16,9 @@ class IssueSelectorTest {
     @Test
     fun `selects the lowest numbered authorized issue from unordered input`() {
         val issues = listOf(
-            ready.copy(number = 50),
-            ready.copy(number = 1, isOpen = false),
-            ready.copy(number = 2, labels = setOf(WorkflowState.READY.label, WorkflowState.FAILED.label)),
+            ready.copy(number = IssueNumber(value = 50)),
+            ready.copy(number = IssueNumber(value = 1), isOpen = false),
+            ready.copy(number = IssueNumber(value = 2), labels = setOf(WorkflowState.READY.label, WorkflowState.FAILED.label)),
             ready,
         )
 

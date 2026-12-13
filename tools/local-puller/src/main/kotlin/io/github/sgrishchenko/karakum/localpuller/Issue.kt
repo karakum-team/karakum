@@ -2,8 +2,11 @@ package io.github.sgrishchenko.karakum.localpuller
 
 import io.github.sgrishchenko.karakum.localpuller.WorkflowState.*
 
+@JvmInline
+value class IssueNumber(val value: Int)
+
 data class IssueSnapshot(
-    val number: Int,
+    val number: IssueNumber,
     val title: String,
     val body: String,
     val isOpen: Boolean,

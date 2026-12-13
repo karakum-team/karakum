@@ -11,7 +11,7 @@ import kotlin.test.assertNull
 
 class ClaimServiceTest {
     private val selected = IssueSnapshot(
-        number = 42,
+        number = IssueNumber(value = 42),
         title = "Title",
         body = "Body",
         isOpen = true,
@@ -26,15 +26,15 @@ class ClaimServiceTest {
     @Test
     fun `successful claim preserves other labels`() {
         every { client.findReadyIssue() } returns selected
-        every { client.readIssue(42) } returnsMany listOf(afterAdd, confirmed)
+        every { client.readIssue(selected.number) } returnsMany listOf(afterAdd, confirmed)
 
         assertEquals(confirmed, service.claimNextIssue())
         verifyOrder {
             client.findReadyIssue()
-            client.addLabel(42, WorkflowState.IMPLEMENTING)
-            client.readIssue(42)
-            client.removeLabel(42, WorkflowState.READY)
-            client.readIssue(42)
+            client.addLabel(selected.number, WorkflowState.IMPLEMENTING)
+            client.readIssue(selected.number)
+            client.removeLabel(selected.number, WorkflowState.READY)
+            client.readIssue(selected.number)
         }
     }
 
@@ -49,7 +49,7 @@ class ClaimServiceTest {
     @Test
     fun `partial add is not confirmed`() {
         every { client.findReadyIssue() } returns selected
-        every { client.readIssue(42) } returns selected
+        every { client.readIssue(selected.number) } returns selected
 
         assertNull(service.claimNextIssue())
         verify(exactly = 0) { client.removeLabel(any(), any()) }
@@ -58,7 +58,7 @@ class ClaimServiceTest {
     @Test
     fun `partial removal is not confirmed`() {
         every { client.findReadyIssue() } returns selected
-        every { client.readIssue(42) } returns afterAdd
+        every { client.readIssue(selected.number) } returns afterAdd
 
         assertNull(service.claimNextIssue())
     }
@@ -66,7 +66,7 @@ class ClaimServiceTest {
     @Test
     fun `edit during claim prevents ready label removal`() {
         every { client.findReadyIssue() } returns selected
-        every { client.readIssue(42) } returns afterAdd.copy(body = "Changed")
+        every { client.readIssue(selected.number) } returns afterAdd.copy(body = "Changed")
 
         assertNull(service.claimNextIssue())
         verify(exactly = 0) { client.removeLabel(any(), any()) }
@@ -75,7 +75,7 @@ class ClaimServiceTest {
     @Test
     fun `read failure does not confirm a claim`() {
         every { client.findReadyIssue() } returns selected
-        every { client.readIssue(42) } throws IllegalStateException("Read failed")
+        every { client.readIssue(selected.number) } throws IllegalStateException("Read failed")
 
         assertFailsWith<IllegalStateException> { service.claimNextIssue() }
         verify(exactly = 0) { client.removeLabel(any(), any()) }

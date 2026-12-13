@@ -73,7 +73,7 @@ private fun runInvocation(config: Configuration) {
 
     logger.atInfo()
         .addKeyValue("repository", config.repository)
-        .addKeyValue("selectedIssue", selected?.number ?: "none")
+        .addKeyValue("selectedIssue", selected?.number?.value ?: "none")
         .addKeyValue("outcome", Outcome.COMPLETED.name)
         .log("Local Puller invocation completed")
 }

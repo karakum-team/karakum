@@ -6,9 +6,9 @@ import org.kohsuke.github.GitHubBuilder
 
 interface ClaimClient {
     fun findReadyIssue(): IssueSnapshot?
-    fun readIssue(number: Int): IssueSnapshot
-    fun addLabel(number: Int, label: WorkflowState)
-    fun removeLabel(number: Int, label: WorkflowState)
+    fun readIssue(number: IssueNumber): IssueSnapshot
+    fun addLabel(number: IssueNumber, label: WorkflowState)
+    fun removeLabel(number: IssueNumber, label: WorkflowState)
 }
 
 class GitHubClient(private val repositoryName: String, token: String) : ClaimClient {
@@ -48,25 +48,25 @@ class GitHubClient(private val repositoryName: String, token: String) : ClaimCli
         return snapshot
     }
 
-    override fun readIssue(number: Int): IssueSnapshot {
-        val issue = repository.getIssue(number)
+    override fun readIssue(number: IssueNumber): IssueSnapshot {
+        val issue = repository.getIssue(number.value)
 
         check(!issue.isPullRequest) { "Issue is a pull request" }
 
         return issue.toSnapshot()
     }
 
-    override fun addLabel(number: Int, label: WorkflowState) {
-        repository.getIssue(number).addLabels(label.label)
+    override fun addLabel(number: IssueNumber, label: WorkflowState) {
+        repository.getIssue(number.value).addLabels(label.label)
     }
 
-    override fun removeLabel(number: Int, label: WorkflowState) {
-        repository.getIssue(number).removeLabel(label.label)
+    override fun removeLabel(number: IssueNumber, label: WorkflowState) {
+        repository.getIssue(number.value).removeLabel(label.label)
     }
 
     private fun GHIssue.toSnapshot(): IssueSnapshot =
         IssueSnapshot(
-            number = number,
+            number = IssueNumber(value = number),
             title = title,
             body = body ?: "",
             isOpen = state == GHIssueState.OPEN,
