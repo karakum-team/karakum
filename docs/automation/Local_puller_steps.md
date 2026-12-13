@@ -62,7 +62,9 @@ Keep the results as implementation notes when doing these spikes. Record and res
 
 ## 3. Select and claim one issue
 
-- [ ] **Model issue and workflow state.** Add a small issue snapshot and the allowed transitions as pure Kotlin. **Check:** Run `./gradlew -p tools/local-puller test` with a test that accepts `ai:ready` → `ai:implementing` and rejects `ai:ready` → `ai:done`.
+- [x] **Model issue and workflow state.** Add a small issue snapshot and the allowed transitions as pure Kotlin. **Check:** Run `./gradlew -p tools/local-puller test` with a test that accepts `ai:ready` → `ai:implementing` and rejects `ai:ready` → `ai:done`.
+
+  The snapshot records the issue number, title, body, open status, and labels. The pure transition model covers the documented state graph; the test checks every pair of states. Retry transitions describe allowed state changes only and do not themselves authorize a retry.
 - [ ] **Implement authorization against fixtures.** Use the GitHub metadata investigated in Stage 1 to bind trusted maintainer approval to the issue content snapshot; don't parse approval from issue text. Verify the actual runner credential's permissions and fail closed when evidence is unavailable. **Check:** Trusted unchanged approval passes; an untrusted actor, later edit (including a revert), changed permissions, and stale approval for a retry do not. Exercise concurrent changes during claim and before publication in the relevant integration checks.
 - [ ] **Implement `IssueSelector` against fixtures.** Consider only open, authorized issues with exactly one workflow label (`ai:ready`). Use a stable ordering, such as lowest issue number first. **Check:** An unordered fixture list returns one predictable issue or no match when none qualify.
 - [ ] **Read issues through `GitHubClient`.** Use hub4j to map paginated GitHub results into the same snapshots and exclude PR entries returned by issue listings. **Check:** In the disposable repo, a manual dry run prints the selected issue number but makes no writes; a candidate on a later page is not missed.
