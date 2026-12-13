@@ -6,3 +6,4 @@
 - Prefer a flat code structure:
   - Use private top-level functions instead of local functions.
   - Avoid more than two levels of nested braces or parentheses on one line.
+  - Put each call in a fluent API chain on a separate line.

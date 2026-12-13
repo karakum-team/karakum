@@ -56,7 +56,9 @@ Keep the results as implementation notes when doing these spikes. Record and res
 - [x] **Reject invalid config.** First reject missing required values and malformed repository identifiers; add other configuration fields alongside the features that use them. **Check:** Unit tests reject malformed configuration before any adapter runs.
 
   Configuration loading rejects a non-mapping document, missing, blank, or non-string required values, and malformed `owner/repository` identifiers. The configuration tests cover these cases. No adapters are present or invoked.
-- [ ] **Replace the startup message with structured logging.** Add SLF4J and Logback; keep credentials separate from YAML and out of logs. **Check:** A local run logs the repository and outcome, not the config contents or secret values.
+- [x] **Replace the startup message with structured logging.** Add SLF4J and Logback; keep credentials separate from YAML and out of logs. **Check:** A local run logs the repository and outcome, not the config contents or secret values.
+
+  The local fixture run logged `repository="example/project"` and `outcome="COMPLETED"` as key-value fields. A malformed YAML fixture containing a secret marker exited unsuccessfully and logged only a generic configuration failure, without the marker or configuration contents. The CLI does not yet accept or use credentials. The standalone tests passed; the root build and CI remain unchanged.
 
 ## 3. Select and claim one issue
 

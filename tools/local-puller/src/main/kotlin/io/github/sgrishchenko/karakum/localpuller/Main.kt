@@ -1,9 +1,38 @@
 package io.github.sgrishchenko.karakum.localpuller
 
 import java.nio.file.Path
+import kotlin.system.exitProcess
+import org.slf4j.LoggerFactory
+
+private val logger = LoggerFactory.getLogger("LocalPuller")
+
+private enum class Outcome {
+    COMPLETED,
+    INVALID_ARGUMENTS,
+    INVALID_CONFIGURATION,
+}
 
 fun main(args: Array<String>) {
-    require(args.size == 1) { "Usage: local-puller <config.yaml>" }
-    val config = loadConfig(Path.of(args[0]))
-    println("Local Puller starting for ${config.repository} on ${config.baseBranch}")
+    if (args.size != 1) {
+        logger.atError()
+            .addKeyValue("outcome", Outcome.INVALID_ARGUMENTS.name)
+            .log("Usage: local-puller <config.yaml>")
+
+        exitProcess(1)
+    }
+
+    val config = try {
+        loadConfig(Path.of(args[0]))
+    } catch (exception: Exception) {
+        logger.atError()
+            .addKeyValue("outcome", Outcome.INVALID_CONFIGURATION.name)
+            .log("Could not load configuration")
+
+        exitProcess(1)
+    }
+
+    logger.atInfo()
+        .addKeyValue("repository", config.repository)
+        .addKeyValue("outcome", Outcome.COMPLETED.name)
+        .log("Local Puller invocation completed")
 }
