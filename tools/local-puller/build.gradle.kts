@@ -9,6 +9,7 @@ repositories {
 
 dependencies {
     implementation("org.snakeyaml:snakeyaml-engine:3.2")
+    testImplementation(kotlin("test"))
 }
 
 kotlin {

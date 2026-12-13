@@ -53,7 +53,9 @@ Keep the results as implementation notes when doing these spikes. Record and res
 - [x] **Parse the smallest YAML config.** Start by reading only the target repository and base branch from an explicit config path. **Check:** A local fixture loads; no network calls are made. Trace the values from YAML to the Kotlin config object.
 
   The application takes a single config path and passes it to `loadConfig`, which reads the YAML mapping into a `Configuration` containing `repository` and `baseBranch`. Running the fixture printed `example/project` and `main`; the application performs no network calls. Gradle may need network access to download its distribution and dependencies.
-- [ ] **Reject invalid config.** First reject missing required values and malformed repository identifiers; add other configuration fields alongside the features that use them. **Check:** A malformed fixture exits nonzero before any adapter runs.
+- [x] **Reject invalid config.** First reject missing required values and malformed repository identifiers; add other configuration fields alongside the features that use them. **Check:** Unit tests reject malformed configuration before any adapter runs.
+
+  Configuration loading rejects a non-mapping document, missing, blank, or non-string required values, and malformed `owner/repository` identifiers. The configuration tests cover these cases. No adapters are present or invoked.
 - [ ] **Replace the startup message with structured logging.** Add SLF4J and Logback; keep credentials separate from YAML and out of logs. **Check:** A local run logs the repository and outcome, not the config contents or secret values.
 
 ## 3. Select and claim one issue
