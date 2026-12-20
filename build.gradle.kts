@@ -6,6 +6,10 @@ plugins {
     alias(libs.plugins.kfc.latestTools)
 }
 
+tasks.wrapper {
+    gradleVersion = "9.9.4"
+}
+
 plugins.withType<NodeJsPlugin> {
     val typescriptVersion: String by project
 
