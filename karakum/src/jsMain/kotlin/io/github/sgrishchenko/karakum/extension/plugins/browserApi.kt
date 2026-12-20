@@ -3,7 +3,6 @@ package io.github.sgrishchenko.karakum.extension.plugins
 data class BrowserType(
     val jsName: String,
     val kotlinFqn: String,
-    val kotlinMixinFqn: String? = null,
 )
 
 val BROWSER_TYPES: List<BrowserType> = listOf(
@@ -294,7 +293,6 @@ val BROWSER_TYPES: List<BrowserType> = listOf(
     BrowserType(
         jsName = "AsyncDisposable",
         kotlinFqn = "js.disposable.AsyncDisposable",
-        kotlinMixinFqn = "js.disposable.AsyncDisposable.Mixin",
     ),
     BrowserType(
         jsName = "AsyncDisposableStack",
@@ -311,7 +309,6 @@ val BROWSER_TYPES: List<BrowserType> = listOf(
     BrowserType(
         jsName = "AsyncIterable",
         kotlinFqn = "js.iterable.AsyncIterable",
-        kotlinMixinFqn = "js.iterable.AsyncIterable.Mixin",
     ),
     BrowserType(
         jsName = "AsyncIterator",
@@ -1186,6 +1183,14 @@ val BROWSER_TYPES: List<BrowserType> = listOf(
         kotlinFqn = "web.canvas.CanvasTextRendering",
     ),
     BrowserType(
+        jsName = "CanvasToneMapping",
+        kotlinFqn = "web.canvas.CanvasToneMapping",
+    ),
+    BrowserType(
+        jsName = "CanvasToneMappingMode",
+        kotlinFqn = "web.canvas.CanvasToneMappingMode",
+    ),
+    BrowserType(
         jsName = "CanvasTransform",
         kotlinFqn = "web.canvas.CanvasTransform",
     ),
@@ -1336,7 +1341,6 @@ val BROWSER_TYPES: List<BrowserType> = listOf(
     BrowserType(
         jsName = "CollectionLike",
         kotlinFqn = "js.collections.CollectionLike",
-        kotlinMixinFqn = "js.collections.CollectionLike.Mixin",
     ),
     BrowserType(
         jsName = "ColorGamut",
@@ -1781,7 +1785,6 @@ val BROWSER_TYPES: List<BrowserType> = listOf(
     BrowserType(
         jsName = "Disposable",
         kotlinFqn = "js.disposable.Disposable",
-        kotlinMixinFqn = "js.disposable.Disposable.Mixin",
     ),
     BrowserType(
         jsName = "DisposableStack",
@@ -2618,14 +2621,6 @@ val BROWSER_TYPES: List<BrowserType> = listOf(
     BrowserType(
         jsName = "GPUCanvasContext",
         kotlinFqn = "web.gpu.GPUCanvasContext",
-    ),
-    BrowserType(
-        jsName = "GPUCanvasToneMapping",
-        kotlinFqn = "web.gpu.GPUCanvasToneMapping",
-    ),
-    BrowserType(
-        jsName = "GPUCanvasToneMappingMode",
-        kotlinFqn = "web.gpu.GPUCanvasToneMappingMode",
     ),
     BrowserType(
         jsName = "GPUColor",
@@ -3920,6 +3915,10 @@ val BROWSER_TYPES: List<BrowserType> = listOf(
         kotlinFqn = "web.dom.InsertPosition",
     ),
     BrowserType(
+        jsName = "InstallEvent",
+        kotlinFqn = "web.serviceworker.InstallEvent",
+    ),
+    BrowserType(
         jsName = "Int16Array",
         kotlinFqn = "js.typedarrays.Int16Array",
     ),
@@ -4382,7 +4381,6 @@ val BROWSER_TYPES: List<BrowserType> = listOf(
     BrowserType(
         jsName = "Iterable",
         kotlinFqn = "js.iterable.JsIterable",
-        kotlinMixinFqn = "js.iterable.JsIterable.Mixin",
     ),
     BrowserType(
         jsName = "IterationCompositeOperation",
@@ -4563,7 +4561,6 @@ val BROWSER_TYPES: List<BrowserType> = listOf(
     BrowserType(
         jsName = "ListLike",
         kotlinFqn = "js.collections.ListLike",
-        kotlinMixinFqn = "js.collections.ListLike.Mixin",
     ),
     BrowserType(
         jsName = "Loading",
@@ -4672,7 +4669,6 @@ val BROWSER_TYPES: List<BrowserType> = listOf(
     BrowserType(
         jsName = "MapLike",
         kotlinFqn = "js.collections.MapLike",
-        kotlinMixinFqn = "js.collections.MapLike.Mixin",
     ),
     BrowserType(
         jsName = "MathMLElement",
@@ -5013,12 +5009,10 @@ val BROWSER_TYPES: List<BrowserType> = listOf(
     BrowserType(
         jsName = "MutableMapLike",
         kotlinFqn = "js.collections.MutableMapLike",
-        kotlinMixinFqn = "js.collections.MutableMapLike.Mixin",
     ),
     BrowserType(
         jsName = "MutableSetLike",
         kotlinFqn = "js.collections.MutableSetLike",
-        kotlinMixinFqn = "js.collections.MutableSetLike.Mixin",
     ),
     BrowserType(
         jsName = "MutationCallback",
@@ -5589,6 +5583,10 @@ val BROWSER_TYPES: List<BrowserType> = listOf(
         kotlinFqn = "web.performance.PerformanceEntryList",
     ),
     BrowserType(
+        jsName = "PerformanceEntryType",
+        kotlinFqn = "web.performance.PerformanceEntryType",
+    ),
+    BrowserType(
         jsName = "PerformanceEventTiming",
         kotlinFqn = "web.performance.PerformanceEventTiming",
     ),
@@ -5711,6 +5709,10 @@ val BROWSER_TYPES: List<BrowserType> = listOf(
     BrowserType(
         jsName = "PointerLockOptions",
         kotlinFqn = "web.dom.PointerLockOptions",
+    ),
+    BrowserType(
+        jsName = "PointerType",
+        kotlinFqn = "web.pointer.PointerType",
     ),
     BrowserType(
         jsName = "PopStateEvent",
@@ -6141,6 +6143,10 @@ val BROWSER_TYPES: List<BrowserType> = listOf(
         kotlinFqn = "web.rtc.RTCEncodedAudioFrameMetadata",
     ),
     BrowserType(
+        jsName = "RTCEncodedFrame",
+        kotlinFqn = "web.rtc.RTCEncodedFrame",
+    ),
+    BrowserType(
         jsName = "RTCEncodedFrameMetadata",
         kotlinFqn = "web.rtc.RTCEncodedFrameMetadata",
     ),
@@ -6151,6 +6157,10 @@ val BROWSER_TYPES: List<BrowserType> = listOf(
     BrowserType(
         jsName = "RTCEncodedVideoFrameMetadata",
         kotlinFqn = "web.rtc.RTCEncodedVideoFrameMetadata",
+    ),
+    BrowserType(
+        jsName = "RTCEncodingOptions",
+        kotlinFqn = "web.rtc.RTCEncodingOptions",
     ),
     BrowserType(
         jsName = "RTCError",
@@ -6541,17 +6551,12 @@ val BROWSER_TYPES: List<BrowserType> = listOf(
         kotlinFqn = "web.streams.ReadableStreamType",
     ),
     BrowserType(
-        jsName = "ReadableWritablePair",
-        kotlinFqn = "web.streams.ReadableWritablePair",
-    ),
-    BrowserType(
         jsName = "ReadonlyArray",
         kotlinFqn = "js.array.ReadonlyArray",
     ),
     BrowserType(
         jsName = "ReadonlyMap",
         kotlinFqn = "js.collections.ReadonlyMap",
-        kotlinMixinFqn = "js.collections.ReadonlyMap.Mixin",
     ),
     BrowserType(
         jsName = "ReadonlyRecord",
@@ -6560,12 +6565,10 @@ val BROWSER_TYPES: List<BrowserType> = listOf(
     BrowserType(
         jsName = "ReadonlySet",
         kotlinFqn = "js.collections.ReadonlySet",
-        kotlinMixinFqn = "js.collections.ReadonlySet.Mixin",
     ),
     BrowserType(
         jsName = "ReadonlySetLike",
         kotlinFqn = "js.collections.ReadonlySetLike",
-        kotlinMixinFqn = "js.collections.ReadonlySetLike.Mixin",
     ),
     BrowserType(
         jsName = "ReadyState",
@@ -6768,6 +6771,22 @@ val BROWSER_TYPES: List<BrowserType> = listOf(
         kotlinFqn = "js.json.Reviver",
     ),
     BrowserType(
+        jsName = "RouterCondition",
+        kotlinFqn = "web.router.RouterCondition",
+    ),
+    BrowserType(
+        jsName = "RouterRule",
+        kotlinFqn = "web.router.RouterRule",
+    ),
+    BrowserType(
+        jsName = "RouterSource",
+        kotlinFqn = "web.router.RouterSource",
+    ),
+    BrowserType(
+        jsName = "RouterSourceDict",
+        kotlinFqn = "web.router.RouterSourceDict",
+    ),
+    BrowserType(
         jsName = "RsaHashedImportParams",
         kotlinFqn = "web.crypto.RsaHashedImportParams",
     ),
@@ -6798,6 +6817,10 @@ val BROWSER_TYPES: List<BrowserType> = listOf(
     BrowserType(
         jsName = "RsaPssParams",
         kotlinFqn = "web.crypto.RsaPssParams",
+    ),
+    BrowserType(
+        jsName = "RunningStatus",
+        kotlinFqn = "web.router.RunningStatus",
     ),
     BrowserType(
         jsName = "SVGAElement",
@@ -8170,6 +8193,10 @@ val BROWSER_TYPES: List<BrowserType> = listOf(
     BrowserType(
         jsName = "TransformStreamDefaultController",
         kotlinFqn = "web.streams.TransformStreamDefaultController",
+    ),
+    BrowserType(
+        jsName = "TransformStreamLike",
+        kotlinFqn = "web.streams.TransformStreamLike",
     ),
     BrowserType(
         jsName = "Transformer",

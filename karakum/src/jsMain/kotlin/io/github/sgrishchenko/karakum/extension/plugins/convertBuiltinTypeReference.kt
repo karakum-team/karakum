@@ -17,7 +17,7 @@ private val readonlyBuiltinTypeTypes: Map<String, String> = mapOf(
 )
 
 private val builtinParentTypeMap: Map<String, String> = BROWSER_TYPES
-    .associate { it.jsName to (it.kotlinMixinFqn ?: it.kotlinFqn) }
+    .associate { it.jsName to it.kotlinFqn }
     // TODO: review
     .plus(readonlyBuiltinTypeTypes)
 
