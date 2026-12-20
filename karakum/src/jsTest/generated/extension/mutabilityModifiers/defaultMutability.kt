@@ -2,4 +2,4 @@
 
 package extension.mutabilityModifiers
 
-external var defaultMutability: String
+external val defaultMutability: String
