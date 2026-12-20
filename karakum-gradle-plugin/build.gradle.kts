@@ -21,7 +21,7 @@ tasks.withType<KotlinJvmCompile> {
     compilerOptions {
         apiVersion = KOTLIN_2_4
         languageVersion = KOTLIN_2_4
-        // allWarningsAsErrors = true
+        allWarningsAsErrors = true
     }
 }
 

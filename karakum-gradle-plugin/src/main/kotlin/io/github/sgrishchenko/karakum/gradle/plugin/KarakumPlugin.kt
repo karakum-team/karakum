@@ -60,7 +60,7 @@ class KarakumPlugin : Plugin<Project> {
             }
         }
 
-        val ktlint by configurations.creating
+        val ktlint = configurations.create("ktlint")
 
         dependencies {
             ktlint("com.pinterest.ktlint:ktlint-cli:$ktlintVersion") {
@@ -70,7 +70,7 @@ class KarakumPlugin : Plugin<Project> {
             }
         }
 
-        val jsNodeProductionRun by tasks.named<NodeJsExec>("jsNodeProductionRun") {
+        val jsNodeProductionRun = tasks.named<NodeJsExec>("jsNodeProductionRun") {
             args("--output", karakum.output.asFile.get().absolutePath)
 
             if (karakum.libraryName.isPresent) {
@@ -78,7 +78,7 @@ class KarakumPlugin : Plugin<Project> {
             }
         }
 
-        val ktlintFormat by tasks.registering(JavaExec::class) {
+        val ktlintFormat = tasks.register<JavaExec>("ktlintFormat") {
             group = KARAKUM_GRADLE_PLUGIN_GROUP
             description = "Check Kotlin code style and format"
             classpath = ktlint
@@ -97,7 +97,7 @@ class KarakumPlugin : Plugin<Project> {
             dependsOn(jsNodeProductionRun)
         }
 
-        val generateKarakumExternals by tasks.registering {
+        val generateKarakumExternals = tasks.register("generateKarakumExternals") {
             group = KARAKUM_GRADLE_PLUGIN_GROUP
             description = "Generate the Kotlin external declarations using Karakum"
 
