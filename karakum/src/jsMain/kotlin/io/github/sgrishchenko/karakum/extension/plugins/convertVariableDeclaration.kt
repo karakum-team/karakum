@@ -28,10 +28,13 @@ val convertVariableDeclaration = createPlugin plugin@{ node, context, render ->
 
     val externalModifier = namespaceInfoService?.resolveExternalModifier(namespace) ?: "external"
     val mutabilityModifier = mutabilityModifierService?.resolveMutabilityModifier(node, context)
-    // TODO: check if `@JsModule` used
-    val constant = externalModifier.isNotEmpty()
-            || NodeFlags.Const in node.parent!!.flags
-    val modifier = mutabilityModifier ?: if (constant) "val" else "var"
+    val modifier = mutabilityModifier
+        ?: when {
+            NodeFlags.Const in node.parent!!.flags -> "val"
+            // TODO: check if `@JsModule` used
+            externalModifier.isNotEmpty() -> "val /* var */"
+            else -> "var"
+        }
 
     var leadingComment = ""
 
