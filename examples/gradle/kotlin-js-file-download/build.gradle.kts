@@ -22,7 +22,7 @@ kotlin {
                 api("org.jetbrains.kotlin-wrappers:kotlin-js:2026.4.7")
                 api("org.jetbrains.kotlin-wrappers:kotlin-web:2026.4.7")
 
-                api(npm("js-file-download", "^0.4.12"))
+                npm("js-file-download", "^0.4.12")
             }
         }
     }

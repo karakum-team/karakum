@@ -22,7 +22,7 @@ kotlin {
                 api("org.jetbrains.kotlin-wrappers:kotlin-js:2026.4.7")
                 api("org.jetbrains.kotlin-wrappers:kotlin-web:2026.4.7")
 
-                api(npm("@tanstack/history", "^1.161.6"))
+                npm("@tanstack/history", "^1.161.6")
             }
         }
     }
