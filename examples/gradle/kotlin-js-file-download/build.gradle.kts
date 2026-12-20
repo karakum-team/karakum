@@ -19,8 +19,8 @@ kotlin {
     sourceSets {
         jsMain {
             dependencies {
-                api("org.jetbrains.kotlin-wrappers:kotlin-js:2026.4.7")
-                api("org.jetbrains.kotlin-wrappers:kotlin-web:2026.4.7")
+                api("org.jetbrains.kotlin-wrappers:kotlin-js:2026.12.2")
+                api("org.jetbrains.kotlin-wrappers:kotlin-web:2026.12.2")
 
                 npm("js-file-download", "^0.4.12")
             }
