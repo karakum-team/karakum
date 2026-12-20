@@ -58,9 +58,9 @@ kotlin {
             api(wrappers.node)
             api(wrappers.typescript)
 
-            api(libs.typescript.get().let {
-                peerNpm(it.name, requireNotNull(it.version))
-            })
+            libs.typescript.get().let {
+                npmPeer(it.name, requireNotNull(it.version))
+            }
         }
 
         jsTest {

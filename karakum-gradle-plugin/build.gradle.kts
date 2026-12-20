@@ -1,3 +1,6 @@
+import org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_4
+import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
+
 plugins {
     `kotlin-dsl`
     alias(libs.plugins.gradlePluginPublish)
@@ -12,6 +15,14 @@ dependencies {
 
 kotlin {
     jvmToolchain(21)
+}
+
+tasks.withType<KotlinJvmCompile> {
+    compilerOptions {
+        apiVersion = KOTLIN_2_4
+        languageVersion = KOTLIN_2_4
+        // allWarningsAsErrors = true
+    }
 }
 
 gradlePlugin {

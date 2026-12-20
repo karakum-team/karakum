@@ -1,10 +1,10 @@
 [versions]
 coroutines = "1.11.0"
 kfc = "19.20.0"
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 maven-publish = "0.36.0"
 gradle-plugin-publish = "2.2.1"
-seskar = "4.66.0"
+seskar = "4.70.0"
 
 [libraries]
 coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
