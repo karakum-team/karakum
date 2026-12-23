@@ -63,7 +63,7 @@ class KarakumPlugin : Plugin<Project> {
         val ktlint = configurations.create("ktlint")
 
         dependencies {
-            ktlint("com.pinterest.ktlint:ktlint-cli:$ktlintVersion") {
+            ktlint("io.github.ktlint.core:ktlint-cli:$ktlintVersion") {
                 attributes {
                     attribute(Bundling.BUNDLING_ATTRIBUTE, objects.named(Bundling.EXTERNAL))
                 }
@@ -82,7 +82,7 @@ class KarakumPlugin : Plugin<Project> {
             group = KARAKUM_GRADLE_PLUGIN_GROUP
             description = "Check Kotlin code style and format"
             classpath = ktlint
-            mainClass = "com.pinterest.ktlint.Main"
+            mainClass = "io.github.ktlint.core.Main"
             workingDir = karakum.output.asFile.get()
             jvmArgs("--add-opens=java.base/java.lang=ALL-UNNAMED")
             val reporterOutput = layout.buildDirectory.file("reports/ktlint/ktlint-format.txt")
